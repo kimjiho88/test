@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모임 운영 룰 안내 · Ver. 5</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* 좌우 네온 보더 */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #ff2bd6 0%, #6b3cff 50%, #1e9eff 100%);
+    box-shadow: 0 0 12px #ff2bd6, 0 0 24px rgba(255, 43, 214, 0.4);
+    z-index: 100;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0; bottom: 0; right: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #1e9eff 0%, #6b3cff 50%, #ff2bd6 100%);
+    box-shadow: 0 0 12px #1e9eff, 0 0 24px rgba(30, 158, 255, 0.4);
+    z-index: 100;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 28px 100px;
+  }
+
+  /* 상단 헤더 영역 */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+  .top-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .top-label .pill {
+    width: 8px;
+    height: 28px;
+    background: #ff2bd6;
+    box-shadow: 0 0 12px #ff2bd6, 0 0 24px rgba(255, 43, 214, 0.5);
+  }
+  .top-label .label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #ff2bd6 0%, #6b3cff 50%, #1e9eff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 메인 타이틀 */
+  .hero {
+    text-align: center;
+    margin-bottom: 64px;
+    padding: 40px 20px;
+  }
+  .hero .sub {
+    font-size: 22px;
+    font-weight: 300;
+    color: #e8e8e8;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(90deg, #ff2bd6 0%, #6b3cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 43, 214, 0.4);
+  }
+  .hero .version {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 12px;
+    color: #888;
+    border: 1px solid #333;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  /* 알림 박스 */
+  .notice {
+    background: rgba(30, 158, 255, 0.08);
+    border: 1px solid rgba(30, 158, 255, 0.4);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 48px;
+    box-shadow: 0 0 24px rgba(30, 158, 255, 0.12);
+  }
+  .notice-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #5cc4ff;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .notice ul {
+    list-style: none;
+    padding: 0;
+  }
+  .notice li {
+    font-size: 14.5px;
+    color: #d8eaff;
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .notice li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: #1e9eff;
+  }
+
+  /* 섹션 카드 */
+  section {
+    background: #0a0a0a;
+    border: 1px solid #1f1f1f;
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 18px;
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  section:hover {
+    border-color: rgba(255, 43, 214, 0.4);
+    box-shadow: 0 0 30px rgba(255, 43, 214, 0.08);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .section-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ff2bd6;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 43, 214, 0.5);
+    border-radius: 6px;
+    text-shadow: 0 0 8px rgba(255, 43, 214, 0.6);
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: #1e9eff;
+    letter-spacing: 0.02em;
+  }
+  h3:first-of-type { margin-top: 0; }
+
+  p {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #c8c8c8;
+  }
+
+  ul, ol {
+    padding-left: 22px;
+    font-size: 14.5px;
+    margin-bottom: 12px;
+    color: #c8c8c8;
+  }
+  li { margin-bottom: 6px; }
+
+  ol {
+    list-style: none;
+    padding-left: 0;
+    counter-reset: ol-counter;
+  }
+  ol li {
+    counter-increment: ol-counter;
+    padding-left: 32px;
+    position: relative;
+  }
+  ol li::before {
+    content: counter(ol-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(107, 60, 255, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b89cff;
+  }
+
+  ul li {
+    padding-left: 18px;
+    position: relative;
+    list-style: none;
+  }
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    background: #ff2bd6;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 43, 214, 0.7);
+  }
+
+  .step {
+    color: #ff2bd6;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255, 43, 214, 0.4);
+  }
+
+  .warning {
+    background: rgba(255, 43, 214, 0.06);
+    border-left: 2px solid #ff2bd6;
+    padding: 14px 18px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: #f0c8e6;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* 푸터 */
+  footer {
+    margin-top: 56px;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 36px 18px 80px; }
+    .hero { padding: 24px 8px; margin-bottom: 40px; }
+    .hero .sub { font-size: 17px; }
+    .hero h1 { font-size: 24px; }
+    .top-label .label { font-size: 16px; }
+    .brand { font-size: 18px; }
+    section { padding: 24px 22px; }
+    h2 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-bar">
+    <div class="top-label">
+      <div class="pill"></div>
+      <div class="label">Group Rules</div>
+    </div>
+    <div class="brand">MAKERZ</div>
+  </div>
+
+  <div class="hero">
+    <p class="sub">모두가 즐겁게 참여할 수 있도록</p>
+    <h1>함께 만들어가는 <span class="accent">모임 운영 룰</span></h1>
+    <div class="version">Ver. 5 · 2026.03.29</div>
+  </div>
+
+  <div class="notice">
+    <p class="notice-title">// 벙 참여 절차</p>
+    <ul>
+      <li>참여 확정 시 '참석' 버튼을 반드시 눌러주세요.</li>
+      <li>중간 참여 시 벙주에게 사전 연락 후 참여해주세요.</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>벙 생성 및 참여 규칙</h2>
+    </div>
+    <h3>벙 만들기</h3>
+    <p>채팅 우측 상단 ≡ → 캘린더 → 연필 아이콘 → 제목·날짜·시간·위치·참석 여부 입력 후 완료. 시간 엄수 필수.</p>
+    <h3>중복 벙 개설 제한</h3>
+    <p>동 시간대 중복 개설 금지. 단, 다음 경우에만 허용됩니다.</p>
+    <ol>
+      <li>기존 벙 정원이 마감된 경우</li>
+      <li>기존 벙 마감 시간이 지난 경우</li>
+      <li>기존 벙주의 사전 동의가 있는 경우</li>
+    </ol>
+    <h3>공식 벙 원칙과 예외</h3>
+    <p>모든 오프라인 모임은 '공식 벙'으로 공유가 원칙. 다음은 예외입니다.</p>
+    <ol>
+      <li>가족·친척과의 만남</li>
+      <li>오픈채팅방 외 인연(직장·학연·오랜 친구 등)</li>
+      <li>오픈채팅방 내 공식 커플</li>
+    </ol>
+    <p>방 내 지인 두 명 이상이 함께 만나면 벙 기준 적용. '현재 방 안에 있는 사람들'을 중심으로 판단합니다.</p>
+    <h3>비벙 조치</h3>
+    <p>비공식 모임의 사진·언급·후일담은 일절 금지이며, 적발 시 다음과 같이 조치됩니다.</p>
+    <ol>
+      <li><span class="step">1차</span> · 구두 경고</li>
+      <li><span class="step">2차</span> · 운영진 면담</li>
+      <li><span class="step">3차</span> · 강제퇴장</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>정산 원칙</h2>
+    </div>
+    <ul>
+      <li>1/N 정산을 원칙으로 하되, 벙주 판단에 따라 예외 적용 가능</li>
+      <li>영수증 또는 결제 내역 첨부 필수</li>
+      <li>날짜·참여자·금액·계좌·참석자 태그 명확히 공유</li>
+      <li>벙주는 정산 내용을 벙 공지 댓글에 기재</li>
+      <li>구성원은 확인 후 신속히 입금</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>신입 규칙</h2>
+    </div>
+    <ul>
+      <li>입장 후 1개월 내 벙 1회 참여 필수 (참여 후 신입 표시 제거)</li>
+      <li>1회 이상 벙 참여 시 벙 생성 및 게스트 초대 가능</li>
+      <li>신입 첫 벙 참여 시 음주 상태 참여 불가</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>기존 구성원 정기 참여</h2>
+    </div>
+    <p>전체 구성원은 2개월 내 1회 이상 벙에 필수 참여해야 합니다. 유령회원 방지 및 활발한 활동 유지를 위함입니다.</p>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>닉네임 설정 및 변경</h2>
+    </div>
+    <ul>
+      <li>양식: 닉네임 / 지역 / 성별 / 출생년도 / 입장일<br>(예: 엑서 / 논현 / 남 / 88 / 0125)</li>
+      <li>아이디 변경은 입장 후 1회 가능. 변경 시 운영진 3명 모두 태그 후 진행</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>금지사항</h2>
+    </div>
+    <h3>감정싸움 및 비생산적 논쟁</h3>
+    <ol>
+      <li><span class="step">1차</span> · 구두 경고</li>
+      <li><span class="step">2차</span> · 강제 퇴장</li>
+    </ol>
+    <div class="warning">부당한 일은 공개 채팅방이 아닌 운영진에게 1:1 전달해주세요. 필요한 경우 운영진이 중재 또는 공지 조치합니다.</div>
+    <h3>기타 금지 항목</h3>
+    <ul>
+      <li>무단 노쇼 및 불참 금지 (참석 버튼 후 미참여 포함)</li>
+      <li>과도한 플러팅 금지</li>
+      <li>무단 연락처 요구·교환 금지</li>
+      <li>다른 방 홍보 및 초대 금지</li>
+      <li>타인 동의 없는 사진·개인정보 유포 금지</li>
+      <li>사전 합의 없는 반말 등 사생활 침해 금지</li>
+      <li>비매너·폭언·성희롱 금지</li>
+      <li>타인 비방·분열 조장·뒷담화 금지</li>
+      <li>기혼자 출입 금지</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>재입장 제한 규칙</h2>
+    </div>
+    <ul>
+      <li>1981년생 이상 구성원: 최대 1회 재입장 가능</li>
+      <li>1982년생 이하 구성원: 최대 3회 재입장 가능</li>
+      <li>기기 교체 등 불가피한 사유는 사전 공유 시 예외 적용</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>메시지 삭제 금지</h2>
+    </div>
+    <ul>
+      <li>과도한 삭제는 대화 흐름을 끊고 분위기를 해칠 수 있습니다.</li>
+      <li>신규 인입률에도 부정적 영향을 줄 수 있어 지양해주세요.</li>
+      <li>불가피한 경우 운영진에게 '가리기 요청'을 해주시기 바랍니다.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Copyright 2026. All rights reserved.
+  </footer>
+
+</div>
+</body>
+</html>
